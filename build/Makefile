@@ -474,6 +474,30 @@ src/GUI.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/GUI.cpp.s
 .PHONY : src/GUI.cpp.s
 
+src/MacMenu.o: src/MacMenu.mm.o
+.PHONY : src/MacMenu.o
+
+# target to build an object file
+src/MacMenu.mm.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o
+.PHONY : src/MacMenu.mm.o
+
+src/MacMenu.i: src/MacMenu.mm.i
+.PHONY : src/MacMenu.i
+
+# target to preprocess a source file
+src/MacMenu.mm.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.i
+.PHONY : src/MacMenu.mm.i
+
+src/MacMenu.s: src/MacMenu.mm.s
+.PHONY : src/MacMenu.s
+
+# target to generate assembly for a file
+src/MacMenu.mm.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.s
+.PHONY : src/MacMenu.mm.s
+
 src/Mesh.o: src/Mesh.cpp.o
 .PHONY : src/Mesh.o
 
@@ -637,6 +661,9 @@ help:
 	@echo "... src/GUI.o"
 	@echo "... src/GUI.i"
 	@echo "... src/GUI.s"
+	@echo "... src/MacMenu.o"
+	@echo "... src/MacMenu.i"
+	@echo "... src/MacMenu.s"
 	@echo "... src/Mesh.o"
 	@echo "... src/Mesh.i"
 	@echo "... src/Mesh.s"

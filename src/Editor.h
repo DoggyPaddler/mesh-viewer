@@ -29,6 +29,8 @@ class Editor {
 		int render_mode;
 		int useTex;
 		unsigned int environment_texture;
+		unsigned int environment_irradiance_texture;
+		unsigned int environment_specular_texture;
 		unsigned int background_vao;
 		bool environment_enabled;
 		Vector3f light_pos;

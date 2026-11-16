@@ -1,0 +1,22 @@
+{
+  "controls": {
+    "base_color": [
+      205,
+      105,
+      139
+    ],
+    "fur_length": 0.5,
+    "metallic": null,
+    "pattern": "none",
+    "pattern_color": null,
+    "preset": "fur",
+    "roughness": null,
+    "rust": 0.0,
+    "wear": 0.0
+  },
+  "preset": "fur",
+  "prompt": "\u7c89\u8272\u6bdb\u8338\u8338\u7684\u76ae\u8349",
+  "seed": 273662068,
+  "size": 1024,
+  "tileable": true
+}

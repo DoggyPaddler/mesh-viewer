@@ -1,0 +1,21 @@
+{
+  "controls": {
+    "base_color": [
+      46,
+      126,
+      72
+    ],
+    "metallic": null,
+    "pattern": "none",
+    "pattern_color": null,
+    "preset": "metal",
+    "roughness": null,
+    "rust": 0.0,
+    "wear": 0.0
+  },
+  "preset": "metal",
+  "prompt": "specular\u53cd\u5c04\u7eff\u5149\u7684\u91d1\u5c5e",
+  "seed": 2116192258,
+  "size": 1024,
+  "tileable": true
+}

@@ -1038,4 +1038,5 @@ CMakeFiles/mesh-viewer.dir/main.cpp.o: \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Camera.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Cursor.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ResourceManager.h \
-  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/GLHelpers.h
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/GLHelpers.h \
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/MacMenu.h

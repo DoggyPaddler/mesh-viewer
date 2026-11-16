@@ -132,7 +132,7 @@ nanogui::Button * MeshList::addItem(const std::string item_name, int i) {
 void MeshList::selectItem(int index, bool close_popup) {
     if (items.empty()) {
         selectedIndex = 0;
-        setCaption("");
+        setCaption(use_static_caption ? static_caption : "");
         return;
     }
 
@@ -148,7 +148,7 @@ void MeshList::selectItem(int index, bool close_popup) {
     }
 
     selectedIndex = index;
-    setCaption(names[selectedIndex]);
+    setCaption(use_static_caption ? static_caption : names[selectedIndex]);
     cumulative_rel(1) = selectedIndex * 6.0;
 
     if (onSelectRequest) {
@@ -176,7 +176,7 @@ void MeshList::removeItem(int index) {
 
     if (items.empty()) {
         selectedIndex = 0;
-        setCaption("");
+        setCaption(use_static_caption ? static_caption : "");
         popup()->setVisible(false);
         setPushed(false);
         return;
@@ -203,6 +203,12 @@ void MeshList::setSelectCallback(std::function<void(int)> callback) {
 
 void MeshList::setSelectedIndex(int index, bool close_popup) {
     selectItem(index, close_popup);
+}
+
+void MeshList::setStaticCaption(const std::string &caption) {
+    use_static_caption = true;
+    static_caption = caption;
+    setCaption(static_caption);
 }
 
 bool MeshList::scrollEvent(const Eigen::Vector2i &p, const Eigen::Vector2f &rel) {
@@ -545,7 +551,7 @@ void GUI::combo_init(nanogui::ComboBox *combo_box) {
 }
 
 void GUI::setUploadActive(bool active) {
-    nanoguiWindow->setVisible(!active);
+    nanoguiWindow->setVisible(!active && control_panel_visible);
     uploadWindow->setVisible(active);
     if (active) {
         upload_progress->setValue(0.0f);
@@ -556,6 +562,26 @@ void GUI::setUploadActive(bool active) {
         uploadWindow->setPosition(Eigen::Vector2i((s.x() - w.x()) / 2, (s.y() - w.y()) / 2));
     }
     screen->performLayout();
+}
+
+void GUI::setControlPanelVisible(bool visible) {
+    control_panel_visible = visible;
+    nanoguiWindow->setVisible(visible && !uploadWindow->visible());
+    if (!visible) {
+        for (nanogui::Widget *child : screen->children()) {
+            nanogui::Popup *popup = dynamic_cast<nanogui::Popup *>(child);
+            if (popup) popup->setVisible(false);
+        }
+    }
+    screen->performLayout();
+}
+
+void GUI::toggleControlPanel() {
+    setControlPanelVisible(!control_panel_visible);
+}
+
+bool GUI::isControlPanelVisible() const {
+    return control_panel_visible;
 }
 
 void GUI::setUploadProgress(float p) {
@@ -638,7 +664,7 @@ void GUI::nanogui_init(GLFWwindow* window, std::vector<std::string> obj_list, st
     b1->setTheme(button_theme);
     b1->setFixedSize(Eigen::Vector2i(120,20));
 
-    lab = new nanogui::Label(nanoguiWindow, "Light", "sans");
+    lab = new nanogui::Label(nanoguiWindow, "Illuminant", "sans");
     light_popup = new nanogui::PopupButton(nanoguiWindow, "Light");
     light_popup->setTextColor(nanogui::Color(0, 255));
     light_popup->setFixedSize(Eigen::Vector2i(120, 20));
@@ -650,9 +676,9 @@ void GUI::nanogui_init(GLFWwindow* window, std::vector<std::string> obj_list, st
 
     environment_maps = new MeshList(light_popup_page, {"qwantani_dusk_2_2k.exr"});
     environment_maps->setFixedSize(Eigen::Vector2i(120, 20));
-    environment_maps->setCaption("Env. Map");
+    environment_maps->setStaticCaption("Environment Map");
 
-    light_submenu = new nanogui::PopupButton(light_popup_page, "Light");
+    light_submenu = new nanogui::PopupButton(light_popup_page, "Point Light");
     light_submenu->setFixedSize(Eigen::Vector2i(120, 20));
     nanogui::Popup *light_page = light_submenu->popup();
     nanogui::GridLayout *light_layout = new nanogui::GridLayout(

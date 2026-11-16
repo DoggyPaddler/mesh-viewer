@@ -1,0 +1,21 @@
+{
+  "controls": {
+    "base_color": [
+      205,
+      105,
+      139
+    ],
+    "metallic": null,
+    "pattern": "none",
+    "pattern_color": null,
+    "preset": "metal",
+    "roughness": 0.22,
+    "rust": 0.0,
+    "wear": 0.0
+  },
+  "preset": "metal",
+  "prompt": "\u7c89\u8272\u5149\u6ed1\u91d1\u5c5e",
+  "seed": 716459825,
+  "size": 1024,
+  "tileable": true
+}

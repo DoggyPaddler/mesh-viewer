@@ -9,6 +9,98 @@
 #include <iostream>
 #include <algorithm>
 
+static unsigned int buildEnvironmentFiltered(unsigned int environment_texture, bool specular) {
+	Program program;
+	const std::string shader = specular ? "../shader/specular_prefilter_fragment.glsl" : "../shader/irradiance_fragment.glsl";
+	if (!program.init("../shader/background_vertex.glsl", shader, "outColor")) {
+		program.free();
+		return 0;
+	}
+	GLint viewport[4], previous_program, previous_vao, previous_draw_fbo, previous_read_fbo;
+	GLint previous_active_texture, previous_texture;
+	GLboolean color_mask[4];
+	glGetIntegerv(GL_VIEWPORT, viewport);
+	glGetIntegerv(GL_CURRENT_PROGRAM, &previous_program);
+	glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previous_vao);
+	glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &previous_draw_fbo);
+	glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &previous_read_fbo);
+	glGetIntegerv(GL_ACTIVE_TEXTURE, &previous_active_texture);
+	glGetBooleanv(GL_COLOR_WRITEMASK, color_mask);
+	GLboolean depth = glIsEnabled(GL_DEPTH_TEST);
+	GLboolean blend = glIsEnabled(GL_BLEND);
+	GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
+	GLboolean cull = glIsEnabled(GL_CULL_FACE);
+	GLboolean srgb = glIsEnabled(GL_FRAMEBUFFER_SRGB);
+	GLboolean discard = glIsEnabled(GL_RASTERIZER_DISCARD);
+	glActiveTexture(specular ? GL_TEXTURE6 : GL_TEXTURE5);
+	glGetIntegerv(GL_TEXTURE_BINDING_2D, &previous_texture);
+	GLuint texture = 0, framebuffer = 0, vao = 0;
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, specular ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	const int width = specular ? 512 : 256;
+	const int height = specular ? 256 : 128;
+	const int levels = specular ? 6 : 1;
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, levels - 1);
+	for (int level = 0; level < levels; ++level) {
+		glTexImage2D(GL_TEXTURE_2D, level, GL_RGBA16F, width >> level, height >> level, 0, GL_RGBA, GL_FLOAT, nullptr);
+	}
+	glGenFramebuffers(1, &framebuffer);
+	glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+	bool complete = true;
+	{
+		glGenVertexArrays(1, &vao);
+		glBindVertexArray(vao);
+		glDisable(GL_DEPTH_TEST);
+		glDisable(GL_BLEND);
+		glDisable(GL_SCISSOR_TEST);
+		glDisable(GL_CULL_FACE);
+		glDisable(GL_FRAMEBUFFER_SRGB);
+		glDisable(GL_RASTERIZER_DISCARD);
+		glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+		program.bind();
+		glUniform1i(program.uniform("environment_map"), 4);
+		glActiveTexture(GL_TEXTURE4);
+		glBindTexture(GL_TEXTURE_2D, environment_texture);
+		for (int level = 0; level < levels; ++level) {
+			glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, level);
+			if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+				complete = false;
+				break;
+			}
+			glViewport(0, 0, width >> level, height >> level);
+			if (specular) glUniform1f(program.uniform("filter_roughness"), float(level) / float(levels - 1));
+			glDrawArrays(GL_TRIANGLES, 0, 3);
+		}
+	}
+	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, previous_draw_fbo);
+	glBindFramebuffer(GL_READ_FRAMEBUFFER, previous_read_fbo);
+	glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+	glBindVertexArray(previous_vao);
+	glUseProgram(previous_program);
+	glColorMask(color_mask[0], color_mask[1], color_mask[2], color_mask[3]);
+	if (depth) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);
+	if (blend) glEnable(GL_BLEND); else glDisable(GL_BLEND);
+	if (scissor) glEnable(GL_SCISSOR_TEST); else glDisable(GL_SCISSOR_TEST);
+	if (cull) glEnable(GL_CULL_FACE); else glDisable(GL_CULL_FACE);
+	if (srgb) glEnable(GL_FRAMEBUFFER_SRGB); else glDisable(GL_FRAMEBUFFER_SRGB);
+	if (discard) glEnable(GL_RASTERIZER_DISCARD); else glDisable(GL_RASTERIZER_DISCARD);
+	glActiveTexture(specular ? GL_TEXTURE6 : GL_TEXTURE5);
+	glBindTexture(GL_TEXTURE_2D, previous_texture);
+	glActiveTexture(previous_active_texture);
+	if (vao) glDeleteVertexArrays(1, &vao);
+	glDeleteFramebuffers(1, &framebuffer);
+	program.free();
+	if (!complete) {
+		glDeleteTextures(1, &texture);
+		std::cerr << "Failed to create environment " << (specular ? "specular" : "irradiance") << " map" << std::endl;
+		return 0;
+	}
+	return texture;
+}
 
 Editor::Editor(Eigen::Vector3f cam_init_pos, std::vector<std::string> obj_list, std::vector<std::string> tex_list) {
 	mesh_upload_in_progress.store(false);
@@ -16,6 +108,8 @@ Editor::Editor(Eigen::Vector3f cam_init_pos, std::vector<std::string> obj_list, 
 	mesh_upload_progress.store(0.0f);
 	mesh_upload_stage.store(0);
 	environment_texture = 0;
+	environment_irradiance_texture = 0;
+	environment_specular_texture = 0;
 	background_vao = 0;
 	environment_enabled = false;
 	cursor = new Cursor();
@@ -44,6 +138,8 @@ Editor::~Editor() {
 	if (mesh_upload_thread.joinable()) {
 		mesh_upload_thread.join();
 	}
+	if (environment_irradiance_texture) glDeleteTextures(1, &environment_irradiance_texture);
+	if (environment_specular_texture) glDeleteTextures(1, &environment_specular_texture);
 }
 
 void Editor::start_mesh_upload(std::string filename, float scale) {
@@ -300,18 +396,33 @@ bool Editor::setEnvironmentMap(const std::string &path) {
 		pixels.resizeErase(height, width);
 		file.setFrameBuffer(&pixels[0][0] - data_window.min.x - data_window.min.y * width, 1, width);
 		file.readPixels(data_window.min.y, data_window.max.y);
+		for (int row = 0; row < height; ++row) {
+			for (int column = 0; column < width; ++column) {
+				Imf::Rgba &pixel = pixels[row][column];
+				if (!pixel.r.isFinite()) pixel.r.setBits(0);
+				if (!pixel.g.isFinite()) pixel.g.setBits(0);
+				if (!pixel.b.isFinite()) pixel.b.setBits(0);
+			}
+		}
 
 		if (environment_texture == 0) {
 			glGenTextures(1, &environment_texture);
 		}
 		glActiveTexture(GL_TEXTURE4);
 		glBindTexture(GL_TEXTURE_2D, environment_texture);
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, width, height, 0, GL_RGBA, GL_HALF_FLOAT, &pixels[0][0]);
 		glGenerateMipmap(GL_TEXTURE_2D);
+		unsigned int irradiance_texture = buildEnvironmentFiltered(environment_texture, false);
+		unsigned int specular_texture = buildEnvironmentFiltered(environment_texture, true);
+		if (environment_irradiance_texture) glDeleteTextures(1, &environment_irradiance_texture);
+		if (environment_specular_texture) glDeleteTextures(1, &environment_specular_texture);
+		environment_irradiance_texture = irradiance_texture;
+		environment_specular_texture = specular_texture;
 		glActiveTexture(GL_TEXTURE0);
 		environment_enabled = true;
 		return true;
@@ -347,7 +458,6 @@ void Editor::setGUICallbacks() {
 	gui.environment_maps->setDeleteCallback([this](int index) {
 		delete_environment_map(index);
 	});
-
 	const std::string default_environment_path = "../environment/qwantani_dusk_2_2k.exr";
 	environment_map_paths.clear();
 	environment_map_paths.push_back(default_environment_path);

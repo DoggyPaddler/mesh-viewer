@@ -11,6 +11,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/mesh-viewer.dir/src/GLHelpers.cpp.o.d"
   "CMakeFiles/mesh-viewer.dir/src/GUI.cpp.o"
   "CMakeFiles/mesh-viewer.dir/src/GUI.cpp.o.d"
+  "CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o"
+  "CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o.d"
   "CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o"
   "CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o.d"
   "CMakeFiles/mesh-viewer.dir/src/Object.cpp.o"

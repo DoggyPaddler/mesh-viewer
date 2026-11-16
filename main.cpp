@@ -8,8 +8,15 @@
 
 #include "GUI.h"
 #include "Editor.h"
+#include "MacMenu.h"
 
 Editor* editor;
+
+void toggle_gui_visibility() {
+    if (!editor) return;
+    editor->gui.toggleControlPanel();
+    updateGuiVisibilityMenu(editor->gui.isControlPanelVisible());
+}
 
 void sync_texture_ui_for_current_mesh(bool log_missing_vt) {
     const bool has_vt_mapping = editor->mesh_vector[editor->cur_mesh].has_vt_mapping;
@@ -140,6 +147,10 @@ void renderer_draw() {
     glUniformMatrix4fv(editor->resources->_usedPrograms[0]->uniform("camera"), 1, GL_FALSE, editor->cam->camera.data());
     glUniformMatrix4fv(editor->resources->_usedPrograms[0]->uniform("model"), 1, GL_FALSE, editor->model.data());
     glUniform1i(editor->resources->_usedPrograms[0]->uniform("environment_map"), 4);
+    glUniform1i(editor->resources->_usedPrograms[0]->uniform("environment_irradiance_map"), 5);
+    glUniform1i(editor->resources->_usedPrograms[0]->uniform("use_environment_irradiance_map"), editor->environment_irradiance_texture != 0 ? 1 : 0);
+    glUniform1i(editor->resources->_usedPrograms[0]->uniform("environment_specular_map"), 6);
+    glUniform1i(editor->resources->_usedPrograms[0]->uniform("use_environment_specular_map"), editor->environment_specular_texture != 0 ? 1 : 0);
     glUniform1i(editor->resources->_usedPrograms[0]->uniform("use_environment_map"), editor->environment_enabled ? 1 : 0);
     Vector3f light_pos = editor->light_pos;
     glUniform3f(editor->resources->_usedPrograms[0]->uniform("light_pos"), light_pos(0), light_pos(1),light_pos(2));
@@ -151,6 +162,10 @@ void renderer_draw() {
     editor->resources->loadTex(editor->cur_tex);
     glActiveTexture(GL_TEXTURE4);
     glBindTexture(GL_TEXTURE_2D, editor->environment_texture);
+    glActiveTexture(GL_TEXTURE5);
+    glBindTexture(GL_TEXTURE_2D, editor->environment_irradiance_texture);
+    glActiveTexture(GL_TEXTURE6);
+    glBindTexture(GL_TEXTURE_2D, editor->environment_specular_texture);
     glActiveTexture(GL_TEXTURE0);
 
     editor->resources->_usedVAOs[editor->cur_mesh]->bind();
@@ -182,6 +197,7 @@ int main(int /* argc */, char ** /* argv */) {
                     "../textures/black_L10", "../textures/st_brown_L1", "../textures/orange_L3", "../textures/metal10"}; // "../textures/JT-19228", "../textures/black_Lc1",
 
     editor = new Editor(Eigen::Vector3f(12.0, 0.0, 0.0), obj_list, tex_list);
+    installGuiVisibilityMenu(toggle_gui_visibility, editor->gui.isControlPanelVisible());
     editor->setGUICallbacks();
     // editor->gui.nanogui_init(editor->window);
 

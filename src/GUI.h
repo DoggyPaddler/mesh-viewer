@@ -77,10 +77,13 @@ public:
     void setDeleteCallback(std::function<void(int)> callback);
     void setSelectCallback(std::function<void(int)> callback);
     void setSelectedIndex(int index, bool close_popup);
+    void setStaticCaption(const std::string &caption);
     virtual bool scrollEvent(const Eigen::Vector2i &p, const Eigen::Vector2f &rel) override;
 
 protected:
     Eigen::Vector2f cumulative_rel;
+    bool use_static_caption = false;
+    std::string static_caption;
     void selectItem(int index, bool close_popup);
 };
 
@@ -128,6 +131,7 @@ class GUI {
 		nanogui::Screen *screen = nullptr;
 		nanogui::Window *nanoguiWindow;
 		nanogui::Window *uploadWindow;
+        bool control_panel_visible = true;
         nanogui::ComboBox *render_mode;
         nanogui::ComboBox *texOrColor;
         MeshList *environment_maps;
@@ -163,6 +167,9 @@ class GUI {
         void setUploadProgress(float p);
         void setUploadStage(const std::string &stage_text);
         void setLightPosition(const Eigen::Vector3f &position);
+        void setControlPanelVisible(bool visible);
+        void toggleControlPanel();
+        bool isControlPanelVisible() const;
 };
 
 

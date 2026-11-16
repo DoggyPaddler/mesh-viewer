@@ -80,7 +80,7 @@ Run:
 
 The base UI layout with default controls and environment-enabled shading:
 
-![Main UI Overview](docs/screenshots/01-view.png)
+![Figure 1. Baseline interface under environment lighting: global GUI layout, diffuse/specular controls, and AO-aware shading baseline on Stanford Bunny.](docs/screenshots/01-view.png)
 
 ### Render Options
 
@@ -88,7 +88,7 @@ The base UI layout with default controls and environment-enabled shading:
 
 The `Render Options` submenu for switching shading models:
 
-![Render Mode Menu](docs/screenshots/02-view.png)
+![Figure 2. Rendering mode ablation entry point: Blinn-Phong, PBR Basic, and PBR Metallic selection for controlled BRDF comparison.](docs/screenshots/02-view.png)
 
 ### Texture Workflow
 
@@ -96,8 +96,8 @@ The `Render Options` submenu for switching shading models:
 
 The `Textures` menu supports colorwheel mode and texture-set mode:
 
-![Texture Menu Entry](docs/screenshots/03-view.png)
-![Texture Mode Switch](docs/screenshots/04-view.png)
+![Figure 3. Texture workflow gateway: transition from analytic colorwheel mode to physically-textured material mode.](docs/screenshots/03-view.png)
+![Figure 4. Texture pipeline switch control: explicit submenu branch for loading full PBR texture sets.](docs/screenshots/04-view.png)
 
 ### Asset Workflow
 
@@ -105,7 +105,7 @@ The `Textures` menu supports colorwheel mode and texture-set mode:
 
 `Assets` supports list selection, remove (`x`), and loading new models:
 
-![Asset List and Open](docs/screenshots/05-view.png)
+![Figure 5. Asset management panel: multi-mesh list with remove/open operations enabling reproducible geometry-level comparisons.](docs/screenshots/05-view.png)
 
 ### Lighting Workflow
 
@@ -113,19 +113,19 @@ The `Textures` menu supports colorwheel mode and texture-set mode:
 
 `Light` is organized into environment map selection and point-light parameter controls:
 
-![Light Submenu and Point Light Controls](docs/screenshots/06-view.png)
-![Environment Map List with Delete and Open](docs/screenshots/07-view.png)
+![Figure 6. Lighting control decomposition: environment illumination selector coupled with point-light intensity and XYZ position parameters.](docs/screenshots/06-view.png)
+![Figure 7. Environment map dataset management: EXR list with delete and open actions for rapid HDRI replacement.](docs/screenshots/07-view.png)
 
 Environment-map switching changes global image-based lighting immediately:
 
-![Environment Map Lighting Result](docs/screenshots/08-view.png)
-![Alternative Environment Map Result](docs/screenshots/09-view.png)
+![Figure 8. Environment map condition A: neutral-white background with focused highlights, illustrating reduced color cast and stable AO contrast.](docs/screenshots/08-view.png)
+![Figure 9. Environment map condition B: blue-dominant HDRI producing stronger cool-tint reflections and altered indirect lighting distribution.](docs/screenshots/09-view.png)
 
 #### Texture Library Management
 
 Texture presets can be listed, removed, and loaded from disk:
 
-![Texture Library List](docs/screenshots/10-view.png)
+![Figure 10. Texture library browser: multi-preset material catalog with remove/open controls for controlled appearance benchmarking.](docs/screenshots/10-view.png)
 
 ### Material Presets (PBR Basic)
 
@@ -133,9 +133,9 @@ Texture presets can be listed, removed, and loaded from disk:
 
 Examples of different texture/material presets on the same model:
 
-![Material Preset JT-19228](docs/screenshots/11-view.png)
-![Material Preset metal4](docs/screenshots/12-view.png)
-![Material Preset black_L10](docs/screenshots/13-view.png)
+![Figure 11. Preset JT-19228 in PBR Basic: pronounced micro-normal relief with broad specular lobes and moderate metallic response.](docs/screenshots/11-view.png)
+![Figure 12. Preset metal4 in PBR Basic: high-contrast metallic flakes, sharper specular peaks, and stronger grazing-angle reflections.](docs/screenshots/12-view.png)
+![Figure 13. Preset black_L10 in PBR Basic: dark dielectric-metal hybrid appearance with compressed albedo and persistent specular hotspots.](docs/screenshots/13-view.png)
 
 ### Environment And Material Interaction
 
@@ -143,8 +143,8 @@ Examples of different texture/material presets on the same model:
 
 The same material under different environment maps produces very different reflections and color response:
 
-![Material Under Outdoor Environment](docs/screenshots/14-view.png)
-![Material Under Indoor Industrial Environment](docs/screenshots/15-view.png)
+![Figure 14. Outdoor HDRI condition: warm-ground/cool-sky split lighting with smoother reflection gradients across curved regions.](docs/screenshots/14-view.png)
+![Figure 15. Indoor industrial HDRI condition: high-frequency reflected structures and stronger local highlights on metallic facets.](docs/screenshots/15-view.png)
 
 ### Multi-Mesh Support
 
@@ -152,8 +152,8 @@ The same material under different environment maps produces very different refle
 
 A different model (`sample2.obj`) under the same rendering/texture pipeline:
 
-![Alternate Mesh Sample](docs/screenshots/16-view.png)
-![Alternate Mesh Close Variant](docs/screenshots/17-view.png)
+![Figure 16. Cross-geometry validation on cloth mesh: identical shading stack demonstrating transferable AO and specular behavior.](docs/screenshots/16-view.png)
+![Figure 17. Cloth-mesh variant view: preserved wrinkle normal detail and coherent highlight tracking under fixed PBR parameters.](docs/screenshots/17-view.png)
 
 ### Texture Folder Format
 
@@ -162,6 +162,27 @@ Each texture set directory should include:
 - `diffuse.png`
 - `normal.png`
 - `glossiness.png`
+
+### Text-controlled procedural materials
+
+Install the generator dependency:
+
+```bash
+python3 -m pip install -r scripts/requirements.txt
+```
+
+Generate a material from a Chinese or English description:
+
+```bash
+python3 scripts/generate_pbr_material.py \
+  --prompt "深蓝色织物，上面有白色花卉图案，粗糙度 0.75" \
+  --size 1024 \
+  --output textures/blue_floral_fabric
+```
+
+Supported description concepts include stone, metal, painted metal, fabric,
+colors, matte/polished finishes, wear, rust, and several patterns (floral,
+stripes, checker, dots, hexagon, and scratches).
 - `specular.png`
 
 ## Automatic Screenshot Capture (macOS)
