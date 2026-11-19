@@ -674,7 +674,12 @@ void GUI::nanogui_init(GLFWwindow* window, std::vector<std::string> obj_list, st
     light_popup_page->setLayout(new nanogui::BoxLayout(
         nanogui::Orientation::Vertical, nanogui::Alignment::Fill, 10, 0));
 
-    environment_maps = new MeshList(light_popup_page, {"qwantani_dusk_2_2k.exr"});
+    environment_maps = new MeshList(light_popup_page, {
+        "qwantani_dusk_2_2k.exr",
+        "ferndale_studio_12_2k.exr",
+        "old_bus_depot_4k.exr",
+        "aarfontein_sunrise_2k.exr"
+    });
     environment_maps->setFixedSize(Eigen::Vector2i(120, 20));
     environment_maps->setStaticCaption("Environment Map");
 
@@ -793,7 +798,13 @@ void GUI::nanogui_init(GLFWwindow* window, std::vector<std::string> obj_list, st
     lab = new nanogui::Label(nanoguiWindow, "Ambient", "sans");
     cc4 = new ColorController(nanoguiWindow, nanogui::Color(20, 20, 20, 255));
     pbr_ambient = new Row(lab, cc4);
-    pbr_ambient->setVisible(false);
+    pbr_ambient->setVisible(true);
+
+    // PBR Basic is the initial render mode.
+    render_mode->setSelectedIndex(1);
+    shineness->setVisible(false);
+    ambient->setVisible(false);
+    glossiness->setVisible(true);
 
     screen->setVisible(true);
     screen->performLayout();

@@ -1,0 +1,22 @@
+{
+  "controls": {
+    "base_color": [
+      218,
+      181,
+      48
+    ],
+    "fur_length": 0.5,
+    "metallic": null,
+    "pattern": "none",
+    "pattern_color": null,
+    "preset": "metal",
+    "roughness": 0.22,
+    "rust": 0.0,
+    "wear": 0.0
+  },
+  "preset": "metal",
+  "prompt": "\u53cd\u5c04\u9ec4\u8272\u7684\u8868\u9762\u975e\u5e38\u5149\u6ed1\u7684\u91d1\u5c5e\uff0c\u5e26\u6709\u83f1\u5f62\u683c\u7eb9",
+  "seed": 57160175,
+  "size": 2048,
+  "tileable": true
+}

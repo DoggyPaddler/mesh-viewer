@@ -1,2 +1,2 @@
 # Hashes of file build rules.
-662c01574bb22e254447c5dfc7ef6836 lib/nanogui/nanogui_resources.cpp
+2740ddcb97b7882a4cef2a2638fda5ac lib/nanogui/nanogui_resources.cpp

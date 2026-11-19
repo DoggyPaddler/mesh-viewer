@@ -119,7 +119,7 @@ Editor::Editor(Eigen::Vector3f cam_init_pos, std::vector<std::string> obj_list, 
 	cam->view(0,0) = 400.0/600.0 * cam->view(1,1);
 	cur_mesh = 0;
 	cur_tex = 0;
-	render_mode = 0;
+	render_mode = 1;
 	useTex = 0;
 	light_pos = cam_init_pos(0) * Vector3f(
 		cos(cam_init_pos(1)) * cos(cam_init_pos(2)),
@@ -437,6 +437,14 @@ void Editor::setGUICallbacks() {
 	gui.light_submenu->setCallback([this]() {
 		environment_enabled = false;
 	});
+	gui.environment_maps->setCallback([this]() {
+		const int index = gui.environment_maps->selectedIndex;
+		if (environment_texture != 0) {
+			environment_enabled = true;
+		} else if (index >= 0 && index < (int)environment_map_paths.size()) {
+			setEnvironmentMap(environment_map_paths[index]);
+		}
+	});
 	gui.environment_maps->open_mesh->setCallback([this]() {
 		std::string pathname = nanogui::file_dialog({{"exr", "OpenEXR Image"}}, false);
 		if (pathname.empty() || !setEnvironmentMap(pathname)) return;
@@ -458,12 +466,13 @@ void Editor::setGUICallbacks() {
 	gui.environment_maps->setDeleteCallback([this](int index) {
 		delete_environment_map(index);
 	});
-	const std::string default_environment_path = "../environment/qwantani_dusk_2_2k.exr";
-	environment_map_paths.clear();
-	environment_map_paths.push_back(default_environment_path);
-	if (setEnvironmentMap(default_environment_path)) {
-		gui.environment_maps->setSelectedIndex(0, false);
-	} else {
+	environment_map_paths = {
+		"../environment/qwantani_dusk_2_2k.exr",
+		"../environment/ferndale_studio_12_2k.exr",
+		"../environment/old_bus_depot_4k.exr",
+		"../environment/aarfontein_sunrise_2k.exr"
+	};
+	if (!setEnvironmentMap(environment_map_paths[0])) {
 		environment_enabled = false;
 	}
 

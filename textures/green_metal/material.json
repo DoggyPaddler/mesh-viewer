@@ -5,17 +5,22 @@
       126,
       72
     ],
+    "fur_length": 0.5,
     "metallic": null,
     "pattern": "none",
-    "pattern_color": null,
+    "pattern_color": [
+      166,
+      39,
+      43
+    ],
     "preset": "metal",
-    "roughness": null,
-    "rust": 0.0,
+    "roughness": 0.22,
+    "rust": 0.62,
     "wear": 0.0
   },
   "preset": "metal",
-  "prompt": "specular\u53cd\u5c04\u7eff\u5149\u7684\u91d1\u5c5e",
-  "seed": 2116192258,
-  "size": 1024,
+  "prompt": "\u53cd\u5c04\u7eff\u5149\u7684\u8868\u9762\u975e\u5e38\u5149\u6ed1\u7684\u91d1\u5c5e\uff0c\u5e26\u6709\u7ea2\u8272\u94c1\u9508",
+  "seed": 1746308552,
+  "size": 2048,
   "tileable": true
 }

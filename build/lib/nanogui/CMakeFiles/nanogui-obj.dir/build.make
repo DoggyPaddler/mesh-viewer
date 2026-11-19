@@ -71,9 +71,11 @@ include lib/nanogui/CMakeFiles/nanogui-obj.dir/flags.make
 
 lib/nanogui/nanogui_resources.cpp: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Bold.ttf
 lib/nanogui/nanogui_resources.cpp: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Regular.ttf
+lib/nanogui/nanogui_resources.cpp: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Silkscreen-Bold.ttf
+lib/nanogui/nanogui_resources.cpp: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Silkscreen-Regular.ttf
 lib/nanogui/nanogui_resources.cpp: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/entypo.ttf
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Running bin2c"
-	cd /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/lib/nanogui && /Applications/CMake.app/Contents/bin/cmake -DOUTPUT_C=nanogui_resources.cpp -DOUTPUT_H=nanogui_resources.h -DINPUT_FILES=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Bold.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Regular.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/entypo.ttf -P /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/bin2c.cmake
+	cd /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/lib/nanogui && /Applications/CMake.app/Contents/bin/cmake -DOUTPUT_C=nanogui_resources.cpp -DOUTPUT_H=nanogui_resources.h -DINPUT_FILES=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Bold.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Roboto-Regular.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Silkscreen-Bold.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/Silkscreen-Regular.ttf,/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/entypo.ttf -P /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/resources/bin2c.cmake
 
 lib/nanogui/nanogui_resources.h: lib/nanogui/nanogui_resources.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate lib/nanogui/nanogui_resources.h
