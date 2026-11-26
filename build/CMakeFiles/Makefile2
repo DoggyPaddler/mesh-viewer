@@ -193,16 +193,16 @@ soil/clean: soil/CMakeFiles/soil.dir/clean
 # Target rules for target CMakeFiles/mesh-viewer.dir
 
 # All Build rule for target.
-CMakeFiles/mesh-viewer.dir/all: lib/nanogui/CMakeFiles/nanogui.dir/all
 CMakeFiles/mesh-viewer.dir/all: soil/CMakeFiles/soil.dir/all
+CMakeFiles/mesh-viewer.dir/all: lib/nanogui/CMakeFiles/nanogui.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37 "Built target mesh-viewer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38 "Built target mesh-viewer"
 .PHONY : CMakeFiles/mesh-viewer.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/mesh-viewer.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles 64
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles 65
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/mesh-viewer.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles 0
 .PHONY : CMakeFiles/mesh-viewer.dir/rule
@@ -214,7 +214,7 @@ mesh-viewer: CMakeFiles/mesh-viewer.dir/rule
 # codegen rule for target.
 CMakeFiles/mesh-viewer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37 "Finished codegen for target mesh-viewer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=25,26,27,28,29,30,31,32,33,34,35,36,37,38 "Finished codegen for target mesh-viewer"
 .PHONY : CMakeFiles/mesh-viewer.dir/codegen
 
 # clean rule for target.
@@ -229,7 +229,7 @@ CMakeFiles/mesh-viewer.dir/clean:
 lib/nanogui/CMakeFiles/nanogui-obj.dir/all:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-obj.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-obj.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70 "Built target nanogui-obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71 "Built target nanogui-obj"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-obj.dir/all
 
 # Build rule for subdir invocation for target.
@@ -246,7 +246,7 @@ nanogui-obj: lib/nanogui/CMakeFiles/nanogui-obj.dir/rule
 # codegen rule for target.
 lib/nanogui/CMakeFiles/nanogui-obj.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-obj.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70 "Finished codegen for target nanogui-obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71 "Finished codegen for target nanogui-obj"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-obj.dir/codegen
 
 # clean rule for target.
@@ -258,11 +258,11 @@ lib/nanogui/CMakeFiles/nanogui-obj.dir/clean:
 # Target rules for target lib/nanogui/CMakeFiles/nanogui.dir
 
 # All Build rule for target.
-lib/nanogui/CMakeFiles/nanogui.dir/all: lib/nanogui/CMakeFiles/nanogui-obj.dir/all
 lib/nanogui/CMakeFiles/nanogui.dir/all: lib/nanogui/ext_build/glfw/src/CMakeFiles/glfw_objects.dir/all
+lib/nanogui/CMakeFiles/nanogui.dir/all: lib/nanogui/CMakeFiles/nanogui-obj.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui.dir/build.make lib/nanogui/CMakeFiles/nanogui.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui.dir/build.make lib/nanogui/CMakeFiles/nanogui.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=38 "Built target nanogui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=39 "Built target nanogui"
 .PHONY : lib/nanogui/CMakeFiles/nanogui.dir/all
 
 # Build rule for subdir invocation for target.
@@ -279,7 +279,7 @@ nanogui: lib/nanogui/CMakeFiles/nanogui.dir/rule
 # codegen rule for target.
 lib/nanogui/CMakeFiles/nanogui.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui.dir/build.make lib/nanogui/CMakeFiles/nanogui.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=38 "Finished codegen for target nanogui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=39 "Finished codegen for target nanogui"
 .PHONY : lib/nanogui/CMakeFiles/nanogui.dir/codegen
 
 # clean rule for target.
@@ -454,7 +454,7 @@ lib/nanogui/CMakeFiles/example_icons.dir/clean:
 lib/nanogui/CMakeFiles/nanogui-python-obj.dir/all:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-python-obj.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-python-obj.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88 "Built target nanogui-python-obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89 "Built target nanogui-python-obj"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-python-obj.dir/all
 
 # Build rule for subdir invocation for target.
@@ -471,7 +471,7 @@ nanogui-python-obj: lib/nanogui/CMakeFiles/nanogui-python-obj.dir/rule
 # codegen rule for target.
 lib/nanogui/CMakeFiles/nanogui-python-obj.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python-obj.dir/build.make lib/nanogui/CMakeFiles/nanogui-python-obj.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88 "Finished codegen for target nanogui-python-obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89 "Finished codegen for target nanogui-python-obj"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-python-obj.dir/codegen
 
 # clean rule for target.
@@ -483,11 +483,11 @@ lib/nanogui/CMakeFiles/nanogui-python-obj.dir/clean:
 # Target rules for target lib/nanogui/CMakeFiles/nanogui-python.dir
 
 # All Build rule for target.
-lib/nanogui/CMakeFiles/nanogui-python.dir/all: lib/nanogui/CMakeFiles/nanogui.dir/all
 lib/nanogui/CMakeFiles/nanogui-python.dir/all: lib/nanogui/CMakeFiles/nanogui-python-obj.dir/all
+lib/nanogui/CMakeFiles/nanogui-python.dir/all: lib/nanogui/CMakeFiles/nanogui.dir/all
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python.dir/build.make lib/nanogui/CMakeFiles/nanogui-python.dir/depend
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python.dir/build.make lib/nanogui/CMakeFiles/nanogui-python.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=71 "Built target nanogui-python"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=72 "Built target nanogui-python"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-python.dir/all
 
 # Build rule for subdir invocation for target.
@@ -504,7 +504,7 @@ nanogui-python: lib/nanogui/CMakeFiles/nanogui-python.dir/rule
 # codegen rule for target.
 lib/nanogui/CMakeFiles/nanogui-python.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f lib/nanogui/CMakeFiles/nanogui-python.dir/build.make lib/nanogui/CMakeFiles/nanogui-python.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=71 "Finished codegen for target nanogui-python"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=72 "Finished codegen for target nanogui-python"
 .PHONY : lib/nanogui/CMakeFiles/nanogui-python.dir/codegen
 
 # clean rule for target.
@@ -583,7 +583,7 @@ lib/nanogui/ext_build/glfw/src/CMakeFiles/glfw.dir/clean:
 soil/CMakeFiles/soil.dir/all:
 	$(MAKE) $(MAKESILENT) -f soil/CMakeFiles/soil.dir/build.make soil/CMakeFiles/soil.dir/depend
 	$(MAKE) $(MAKESILENT) -f soil/CMakeFiles/soil.dir/build.make soil/CMakeFiles/soil.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=89,90,91,92,93 "Built target soil"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=90,91,92,93,94 "Built target soil"
 .PHONY : soil/CMakeFiles/soil.dir/all
 
 # Build rule for subdir invocation for target.
@@ -600,7 +600,7 @@ soil: soil/CMakeFiles/soil.dir/rule
 # codegen rule for target.
 soil/CMakeFiles/soil.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f soil/CMakeFiles/soil.dir/build.make soil/CMakeFiles/soil.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=89,90,91,92,93 "Finished codegen for target soil"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=90,91,92,93,94 "Finished codegen for target soil"
 .PHONY : soil/CMakeFiles/soil.dir/codegen
 
 # clean rule for target.

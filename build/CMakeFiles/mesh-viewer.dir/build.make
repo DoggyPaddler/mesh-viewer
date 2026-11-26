@@ -184,10 +184,24 @@ CMakeFiles/mesh-viewer.dir/src/Object.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mesh-viewer.dir/src/Object.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Object.cpp -o CMakeFiles/mesh-viewer.dir/src/Object.cpp.s
 
+CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o: CMakeFiles/mesh-viewer.dir/flags.make
+CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.cpp
+CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o: CMakeFiles/mesh-viewer.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o -MF CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o.d -o CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o -c /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.cpp
+
+CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.cpp > CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.i
+
+CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.cpp -o CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.s
+
 CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o: CMakeFiles/mesh-viewer.dir/flags.make
 CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadObj.cpp
 CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o: CMakeFiles/mesh-viewer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o -MF CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o.d -o CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o -c /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadObj.cpp
 
 CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.i: cmake_force
@@ -201,7 +215,7 @@ CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.s: cmake_force
 CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o: CMakeFiles/mesh-viewer.dir/flags.make
 CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ResourceManager.cpp
 CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o: CMakeFiles/mesh-viewer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o -MF CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o.d -o CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o -c /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ResourceManager.cpp
 
 CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.i: cmake_force
@@ -215,7 +229,7 @@ CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.s: cmake_force
 CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o: CMakeFiles/mesh-viewer.dir/flags.make
 CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/fileDialog.mm
 CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o: CMakeFiles/mesh-viewer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o -MF CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o.d -o CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o -c /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/fileDialog.mm
 
 CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.i: cmake_force
@@ -229,7 +243,7 @@ CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.s: cmake_force
 CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o: CMakeFiles/mesh-viewer.dir/flags.make
 CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o: /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/MacMenu.mm
 CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o: CMakeFiles/mesh-viewer.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o -MF CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o.d -o CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.o -c /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/MacMenu.mm
 
 CMakeFiles/mesh-viewer.dir/src/MacMenu.mm.i: cmake_force
@@ -250,6 +264,7 @@ mesh__viewer_OBJECTS = \
 "CMakeFiles/mesh-viewer.dir/src/GUI.cpp.o" \
 "CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o" \
 "CMakeFiles/mesh-viewer.dir/src/Object.cpp.o" \
+"CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o" \
 "CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o" \
 "CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o" \
 "CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o" \
@@ -266,6 +281,7 @@ mesh-viewer: CMakeFiles/mesh-viewer.dir/src/GLHelpers.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/GUI.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/Object.cpp.o
+mesh-viewer: CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o
 mesh-viewer: CMakeFiles/mesh-viewer.dir/src/fileDialog.mm.o
@@ -275,7 +291,7 @@ mesh-viewer: lib/nanogui/libnanogui.dylib
 mesh-viewer: soil/libsoil.a
 mesh-viewer: /usr/local/lib/libIlmImf.dylib
 mesh-viewer: CMakeFiles/mesh-viewer.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable mesh-viewer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Linking CXX executable mesh-viewer"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/mesh-viewer.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

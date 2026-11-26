@@ -17,6 +17,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o.d"
   "CMakeFiles/mesh-viewer.dir/src/Object.cpp.o"
   "CMakeFiles/mesh-viewer.dir/src/Object.cpp.o.d"
+  "CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o"
+  "CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o.d"
   "CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o"
   "CMakeFiles/mesh-viewer.dir/src/ReadObj.cpp.o.d"
   "CMakeFiles/mesh-viewer.dir/src/ResourceManager.cpp.o"

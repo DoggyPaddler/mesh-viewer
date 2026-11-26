@@ -5,6 +5,7 @@
 #include <cmath>
 #include <limits>
 #include <numeric>
+#include <cctype>
 
 namespace {
 
@@ -426,7 +427,16 @@ Mesh::Mesh(std::string filename, float scale, std::atomic<float> *progress, std:
 	if (stage != nullptr) {
 		stage->store(1);
 	}
-	if (!read_obj(filename,vec_V,vec_N,vec_TC,vec_F, progress, cancel_requested)) {
+	std::string extension;
+	const std::string::size_type dot = filename.find_last_of('.');
+	if (dot != std::string::npos) extension = filename.substr(dot);
+	std::transform(extension.begin(), extension.end(), extension.begin(),
+		[](unsigned char c) { return (char)std::tolower(c); });
+	const bool is_gltf = extension == ".glb" || extension == ".gltf";
+	const bool loaded = is_gltf
+		? read_gltf(filename, vec_V, vec_N, vec_TC, vec_F, &gltf_material, progress, cancel_requested)
+		: read_obj(filename, vec_V, vec_N, vec_TC, vec_F, progress, cancel_requested);
+	if (!loaded) {
 		load_cancelled = true;
 		return;
 	}

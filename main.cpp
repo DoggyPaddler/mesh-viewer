@@ -142,6 +142,14 @@ void renderer_draw() {
         glActiveTexture(GL_TEXTURE0);
     }
 
+	if (editor->cur_mesh != editor->gui.ml->selectedIndex) {
+		editor->cur_mesh = editor->gui.ml->selectedIndex;
+		editor->resources->loadMeshes(editor->cur_mesh);
+		sync_texture_ui_for_current_mesh(true);
+	}
+	Mesh &draw_mesh = editor->mesh_vector[editor->cur_mesh];
+	const bool use_gltf_material = draw_mesh.gltf_material.present;
+
     editor->resources->_usedPrograms[0]->bind();
     glUniformMatrix4fv(editor->resources->_usedPrograms[0]->uniform("view"), 1, GL_FALSE, editor->cam->view.data());
     glUniformMatrix4fv(editor->resources->_usedPrograms[0]->uniform("camera"), 1, GL_FALSE, editor->cam->camera.data());
@@ -156,8 +164,21 @@ void renderer_draw() {
     glUniform3f(editor->resources->_usedPrograms[0]->uniform("light_pos"), light_pos(0), light_pos(1),light_pos(2));
     Vector3f camera_pos = editor->cam->cam_pos;
     glUniform3f(editor->resources->_usedPrograms[0]->uniform("camera_pos"), camera_pos(0), camera_pos(1), camera_pos(2));
-    glUniform1i(editor->resources->_usedPrograms[0]->uniform("render_mode"), editor->render_mode);
+    glUniform1i(editor->resources->_usedPrograms[0]->uniform("render_mode"), use_gltf_material ? 2 : editor->render_mode);
     glUniform1i(editor->resources->_usedPrograms[0]->uniform("useTex"), editor->useTex);
+	glUniform1i(editor->resources->_usedPrograms[0]->uniform("use_gltf_material"), use_gltf_material ? 1 : 0);
+	glUniform1i(editor->resources->_usedPrograms[0]->uniform("gltf_base_color_map"), 7);
+	glUniform1i(editor->resources->_usedPrograms[0]->uniform("gltf_normal_map"), 8);
+	glUniform1i(editor->resources->_usedPrograms[0]->uniform("gltf_metallic_roughness_map"), 9);
+	glUniform1i(editor->resources->_usedPrograms[0]->uniform("gltf_occlusion_map"), 10);
+	const GltfMaterialData &gltf_material = draw_mesh.gltf_material;
+	glUniform4f(editor->resources->_usedPrograms[0]->uniform("gltf_base_color_factor"),
+		gltf_material.base_color_factor.x(), gltf_material.base_color_factor.y(),
+		gltf_material.base_color_factor.z(), gltf_material.base_color_factor.w());
+	glUniform1f(editor->resources->_usedPrograms[0]->uniform("gltf_metallic_factor"), gltf_material.metallic_factor);
+	glUniform1f(editor->resources->_usedPrograms[0]->uniform("gltf_roughness_factor"), gltf_material.roughness_factor);
+	glUniform1f(editor->resources->_usedPrograms[0]->uniform("gltf_normal_scale"), gltf_material.normal_scale);
+	glUniform1f(editor->resources->_usedPrograms[0]->uniform("gltf_occlusion_strength"), gltf_material.occlusion_strength);
 
     editor->resources->loadTex(editor->cur_tex);
     glActiveTexture(GL_TEXTURE4);
@@ -166,14 +187,15 @@ void renderer_draw() {
     glBindTexture(GL_TEXTURE_2D, editor->environment_irradiance_texture);
     glActiveTexture(GL_TEXTURE6);
     glBindTexture(GL_TEXTURE_2D, editor->environment_specular_texture);
+	if (use_gltf_material) {
+		for (int slot = 0; slot < 4; ++slot) {
+			glActiveTexture(GL_TEXTURE7 + slot);
+			glBindTexture(GL_TEXTURE_2D, draw_mesh.gltf_texture_ids[slot]);
+		}
+	}
     glActiveTexture(GL_TEXTURE0);
 
     editor->resources->_usedVAOs[editor->cur_mesh]->bind();
-    if (editor->cur_mesh != editor->gui.ml->selectedIndex) {
-        editor->cur_mesh = editor->gui.ml->selectedIndex;
-        editor->resources->loadMeshes(editor->cur_mesh);
-        sync_texture_ui_for_current_mesh(true);
-    }
     if (editor->cur_tex != editor->gui.ml2->selectedIndex) {
         editor->cur_tex = editor->gui.ml2->selectedIndex;
         // editor->resources->loadTex(editor->cur_tex);

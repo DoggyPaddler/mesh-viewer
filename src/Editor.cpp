@@ -8,6 +8,40 @@
 #include <objc/objc-runtime.h>
 #include <iostream>
 #include <algorithm>
+#include <SOIL/SOIL.h>
+
+static unsigned int uploadGltfTexture(const std::vector<unsigned char> &encoded,
+							  const unsigned char fallback[4], bool srgb) {
+	unsigned int texture = 0;
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	int width = 1, height = 1, channels = 4;
+	unsigned char *pixels = nullptr;
+	if (!encoded.empty()) {
+		pixels = SOIL_load_image_from_memory(encoded.data(), (int)encoded.size(),
+			&width, &height, &channels, SOIL_LOAD_RGBA);
+	}
+	const unsigned char *data = pixels != nullptr ? pixels : fallback;
+	glTexImage2D(GL_TEXTURE_2D, 0, srgb ? GL_SRGB8_ALPHA8 : GL_RGBA8,
+		width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+	glGenerateMipmap(GL_TEXTURE_2D);
+	if (pixels != nullptr) SOIL_free_image_data(pixels);
+	return texture;
+}
+
+static void uploadGltfMaterial(Mesh &mesh) {
+	if (!mesh.gltf_material.present || mesh.gltf_texture_ids[0] != 0) return;
+	const unsigned char white[4] = {255, 255, 255, 255};
+	const unsigned char flat_normal[4] = {128, 128, 255, 255};
+	mesh.gltf_texture_ids[0] = uploadGltfTexture(mesh.gltf_material.base_color_image, white, true);
+	mesh.gltf_texture_ids[1] = uploadGltfTexture(mesh.gltf_material.normal_image, flat_normal, false);
+	mesh.gltf_texture_ids[2] = uploadGltfTexture(mesh.gltf_material.metallic_roughness_image, white, false);
+	mesh.gltf_texture_ids[3] = uploadGltfTexture(mesh.gltf_material.occlusion_image, white, false);
+}
 
 static unsigned int buildEnvironmentFiltered(unsigned int environment_texture, bool specular) {
 	Program program;
@@ -140,6 +174,9 @@ Editor::~Editor() {
 	}
 	if (environment_irradiance_texture) glDeleteTextures(1, &environment_irradiance_texture);
 	if (environment_specular_texture) glDeleteTextures(1, &environment_specular_texture);
+	for (Mesh &mesh : mesh_vector) {
+		glDeleteTextures(4, mesh.gltf_texture_ids);
+	}
 }
 
 void Editor::start_mesh_upload(std::string filename, float scale) {
@@ -153,7 +190,7 @@ void Editor::start_mesh_upload(std::string filename, float scale) {
 	mesh_upload_in_progress.store(true);
 	pending_uploaded_mesh_name = filename.substr(filename.find_last_of("/") + 1, filename.length());
 	gui.setUploadActive(true);
-	gui.setUploadStage("processing OBJ");
+	gui.setUploadStage("processing model");
 
 	if (mesh_upload_thread.joinable()) {
 		mesh_upload_thread.join();
@@ -183,7 +220,7 @@ void Editor::poll_mesh_upload() {
 		if (stage == 2) {
 			gui.setUploadStage("creating VT mapping");
 		} else {
-			gui.setUploadStage("processing OBJ");
+			gui.setUploadStage("processing model");
 		}
 		gui.setUploadProgress(mesh_upload_progress.load());
 		return;
@@ -231,6 +268,7 @@ void Editor::poll_mesh_upload() {
 	resources->_usedVBOs[n*6+5]->update(completed_mesh->AO.transpose());
 	resources->_usedEBOs[n]->update(completed_mesh->Indices.transpose());
 
+	uploadGltfMaterial(*completed_mesh);
 	mesh_vector.push_back(*completed_mesh);
 
 	gui.ml->names.push_back(pending_uploaded_mesh_name);
@@ -271,6 +309,7 @@ void Editor::insert_mesh(std::string filename, float scale) {
 	resources->_usedVBOs[n*6+5]->update(new_mesh.AO.transpose());
 	resources->_usedEBOs[n]->update(new_mesh.Indices.transpose());
 
+	uploadGltfMaterial(new_mesh);
 	mesh_vector.push_back(new_mesh);
 }
 
@@ -283,6 +322,7 @@ void Editor::delete_mesh(int index) {
 		return;
 	}
 
+	glDeleteTextures(4, mesh_vector[index].gltf_texture_ids);
 	mesh_vector.erase(mesh_vector.begin() + index);
 
 	VertexArrayObject *vao = resources->_usedVAOs[index];
@@ -574,7 +614,11 @@ void Editor::setGUICallbacks() {
 		this->resources->setFloat(0, s, c.r()*255.0, c.g()*255.0, c.b()*255.0);
 	};
 	auto open_mesh_callback = [&]() {
-		std::string pathname = nanogui::file_dialog({{"obj", "Object File Format"}}, false);
+		std::string pathname = nanogui::file_dialog({
+			{"obj", "Wavefront OBJ"},
+			{"glb", "Binary glTF"},
+			{"gltf", "glTF"}
+		}, false);
 		if (pathname.length() == 0) return;
 		start_mesh_upload(pathname, 6);
 	};

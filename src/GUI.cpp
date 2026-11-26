@@ -555,7 +555,7 @@ void GUI::setUploadActive(bool active) {
     uploadWindow->setVisible(active);
     if (active) {
         upload_progress->setValue(0.0f);
-        upload_stage_label->setCaption("processing OBJ");
+		upload_stage_label->setCaption("processing model");
         screen->performLayout();
         Eigen::Vector2i s = screen->size();
         Eigen::Vector2i w = uploadWindow->size();
@@ -625,10 +625,10 @@ void GUI::nanogui_init(GLFWwindow* window, std::vector<std::string> obj_list, st
     layout->setColAlignment({nanogui::Alignment::Maximum, nanogui::Alignment::Fill});
     nanoguiWindow->setLayout(layout);
 
-    uploadWindow = new nanogui::Window(screen, "Uploading OBJ");
+    uploadWindow = new nanogui::Window(screen, "Uploading Model");
     uploadWindow->setPosition(Eigen::Vector2i(220, 20));
     uploadWindow->setLayout(new nanogui::BoxLayout(nanogui::Orientation::Vertical, nanogui::Alignment::Middle, 8, 8));
-    upload_stage_label = new nanogui::Label(uploadWindow, "processing OBJ", "sans");
+    upload_stage_label = new nanogui::Label(uploadWindow, "processing model", "sans");
     upload_stage_label->setFixedWidth(220);
     upload_progress = new nanogui::ProgressBar(uploadWindow);
     upload_progress->setFixedSize(Eigen::Vector2i(220, 10));

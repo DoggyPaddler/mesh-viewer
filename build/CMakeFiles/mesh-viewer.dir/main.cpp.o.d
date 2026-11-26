@@ -1035,6 +1035,7 @@ CMakeFiles/mesh-viewer.dir/main.cpp.o: \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Mesh.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Face.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadObj.h \
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Camera.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Cursor.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ResourceManager.h \

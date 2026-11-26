@@ -974,6 +974,7 @@ CMakeFiles/mesh-viewer.dir/src/Mesh.cpp.o: \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/nanogui/ext/eigen/Eigen/src/Eigenvalues/MatrixBaseEigenvalues.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Face.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadObj.h \
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/map \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__tree \

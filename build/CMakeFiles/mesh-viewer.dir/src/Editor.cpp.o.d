@@ -1067,6 +1067,7 @@ CMakeFiles/mesh-viewer.dir/src/Editor.cpp.o: \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Mesh.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Face.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadObj.h \
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ReadGltf.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Camera.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/Cursor.h \
   /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/src/ResourceManager.h \
@@ -1184,4 +1185,5 @@ CMakeFiles/mesh-viewer.dir/src/Editor.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/objc/objc-api.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/objc/objc-runtime.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/objc/runtime.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/objc/message.h
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/objc/message.h \
+  /Users/xiezili/Desktop/Project-3D-Viewer/Git2/mesh-viewer/lib/soil/inc/SOIL/SOIL.h

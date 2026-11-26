@@ -25,6 +25,16 @@ uniform float metallic;
 uniform float light_intensity;
 uniform int render_mode;
 uniform int useTex;
+uniform int use_gltf_material;
+uniform sampler2D gltf_base_color_map;
+uniform sampler2D gltf_normal_map;
+uniform sampler2D gltf_metallic_roughness_map;
+uniform sampler2D gltf_occlusion_map;
+uniform vec4 gltf_base_color_factor;
+uniform float gltf_metallic_factor;
+uniform float gltf_roughness_factor;
+uniform float gltf_normal_scale;
+uniform float gltf_occlusion_strength;
 uniform int use_environment_map;
 uniform sampler2D environment_map;
 uniform sampler2D environment_irradiance_map;
@@ -217,6 +227,23 @@ void main() {
 	vec3 texture_glossiness = texture(tex_normal3, fs_text_coord).xyz;
 	vec3 texture_specular = texture(tex_normal4, fs_text_coord).xyz;
 	vec3 texture_normal = texture(tex_normal2, fs_text_coord).xyz;
+	float surface_metallic = metallic;
+	float surface_roughness = roughness;
+	float material_occlusion = 1.0;
+	bool surface_has_texture = useTex == 1;
+	if (use_gltf_material == 1) {
+		texture_color = texture(gltf_base_color_map, fs_text_coord).rgb * gltf_base_color_factor.rgb;
+		texture_normal = texture(gltf_normal_map, fs_text_coord).xyz;
+		texture_normal.xy = (texture_normal.xy * 2.0 - 1.0) * gltf_normal_scale;
+		texture_normal.z = texture_normal.z * 2.0 - 1.0;
+		texture_normal = normalize(texture_normal);
+		vec3 metallic_roughness_sample = texture(gltf_metallic_roughness_map, fs_text_coord).rgb;
+		surface_roughness = clamp(metallic_roughness_sample.g * gltf_roughness_factor, 0.04, 1.0);
+		surface_metallic = clamp(metallic_roughness_sample.b * gltf_metallic_factor, 0.0, 1.0);
+		float sampled_occlusion = texture(gltf_occlusion_map, fs_text_coord).r;
+		material_occlusion = mix(1.0, sampled_occlusion, gltf_occlusion_strength);
+		surface_has_texture = true;
+	}
 
 	vec3 kd = diffuse/255.0;
 	//vec3 kd = texture_color.xyz;
@@ -228,7 +255,8 @@ void main() {
 						fs_tangt.x, bi_norm.x, fs_vn.x,
 						fs_tangt.y, bi_norm.y, fs_vn.y,
 						fs_tangt.z, bi_norm.z, fs_vn.z);
-	texture_normal = normalize(texture_normal * 2.0 - 1.0);
+	if (use_gltf_material == 0)
+		texture_normal = normalize(texture_normal * 2.0 - 1.0);
 
 
 	vec3 light_d = normalize(light_pos - fs_pos.xyz);
@@ -246,7 +274,7 @@ void main() {
 	vec3 tngt_view = toTangentSpc * view_d;
 
 	if (render_mode == 0) {
-		if (useTex == 1) {
+		if (surface_has_texture) {
 			outColor = vec4(blinn_phong(ka, texture_color, texture_specular, p, normalize(texture_normal), tngt_view, tngt_light, point_light_strength), 1.0);
 			//outColor = vec4(1.0, 1.0, 1.0, 1.0);
 		} else {
@@ -254,7 +282,7 @@ void main() {
 			//outColor = vec4(1.0, 1.0, 1.0, 1.0);
 		}
 	} else if (render_mode == 1) {
-		if (useTex == 1) {
+		if (surface_has_texture) {
 			//outColor = vec4(ShadePBRSpecularV2(texture_color, pow(texture_specular, vec3(1/1.2, 1/1.2, 1/1.2)), texture_glossiness.x * 1.1, texture_normal, toTangentSpc * light_d, toTangentSpc * light_d), 1.0);
 			
 			//outColor = vec4(ShadePBRSpecularV2(texture_color, pow(abs(texture_specular - 0.05), vec3(1/1.0, 1/1.0, 1/1.0)), texture_glossiness.x * 1.1, texture_normal, toTangentSpc * light_d, toTangentSpc * light_d), 1.0);
@@ -275,11 +303,11 @@ void main() {
 			outColor = vec4(ambient_light + direct_light, 1.0);
 		}
 	} else {
-		if (useTex == 1) {
+		if (surface_has_texture) {
 			vec3 ambient_light = (pbr_ambient / 255.0) * texture_color;
 			vec3 direct_spec = ShadePBRMetallic(
-				texture_color, metallic, roughness, normalize(texture_normal), tngt_light, tngt_view);
-			float direct_spec_boost = mix(1.08, 1.35, clamp(metallic, 0.0, 1.0));
+				texture_color, surface_metallic, surface_roughness, normalize(texture_normal), tngt_light, tngt_view);
+			float direct_spec_boost = mix(1.08, 1.35, clamp(surface_metallic, 0.0, 1.0));
 			vec3 direct_light = point_light_strength * direct_spec * direct_spec_boost;
 			outColor = vec4(ambient_light + direct_light, 1.0);
 		} else {
@@ -296,29 +324,29 @@ void main() {
 		float ambient_occlusion = clamp(fs_ao, 0.0, 1.0);
 		outColor.rgb *= ambient_occlusion;
 		vec3 normal = normalize(vertex_normal_3d);
-		if (useTex == 1) {
+		if (surface_has_texture) {
 			vec3 tangent = normalize(fs_tangt - dot(fs_tangt, normal) * normal);
 			vec3 bitangent = normalize(cross(normal, tangent));
 			mat3 tangent_to_world = mat3(tangent, bitangent, normal);
 			normal = normalize(tangent_to_world * texture_normal);
 		}
-		vec3 base_color = useTex == 1 ? texture_color : kd;
+		vec3 base_color = surface_has_texture ? texture_color : kd;
 		// float material_color_floor = render_mode == 0 ? 0.18 : 0.10;
 		// outColor.rgb += base_color * material_color_floor * ambient_occlusion;
 
 		float reflection_roughness;
 		vec3 f0;
 		if (render_mode == 2) {
-			reflection_roughness = roughness;
-			f0 = mix(vec3(0.04), base_color, metallic);
+			reflection_roughness = surface_roughness;
+			f0 = mix(vec3(0.04), base_color, surface_metallic);
 		} else if (render_mode == 1) {
-			reflection_roughness = useTex == 1
+			reflection_roughness = surface_has_texture
 				? clamp(1.0 - texture_glossiness.x * 1.1, 0.0, 1.0)
 				: clamp(1.0 - kg / 100.0, 0.0, 1.0);
-			f0 = useTex == 1 ? clamp(abs(texture_specular - vec3(0.05)), 0.0, 1.0) : ks;
+			f0 = surface_has_texture ? clamp(abs(texture_specular - vec3(0.05)), 0.0, 1.0) : ks;
 		} else {
 			reflection_roughness = clamp(sqrt(2.0 / (max(p, 1.0) + 2.0)), 0.08, 1.0);
-			f0 = useTex == 1 ? clamp(texture_specular, 0.0, 1.0) : ks;
+			f0 = surface_has_texture ? clamp(texture_specular, 0.0, 1.0) : ks;
 		}
 		float specular_strength = max(max(f0.r, f0.g), f0.b);
 		float glossiness = 1.0 - reflection_roughness;
@@ -330,7 +358,7 @@ void main() {
 		float environment_diffuse_weight = mix(0.10, 0.65,
 			smoothstep(0.03, 0.65, reflective_material));
 		float diffuse_weight = render_mode == 2
-			? 1.0 - metallic
+			? 1.0 - surface_metallic
 			: (render_mode == 1 ? mix(1.0, 0.58, smoothstep(0.05, 0.8, reflective_material)) : 1.0);
 		if (render_mode == 1) {
 			diffuse_weight *= mix(1.0, 0.45, pbr_metal_proxy);
@@ -368,7 +396,7 @@ void main() {
 		}
 		vec3 raw_environment_reflection = environment_reflection;
 		float reflective_response = smoothstep(0.06, 0.85, reflective_material);
-		float metallic_response = render_mode == 2 ? clamp(metallic, 0.0, 1.0) : 0.0;
+		float metallic_response = render_mode == 2 ? clamp(surface_metallic, 0.0, 1.0) : 0.0;
 		float pbr_specular_response = render_mode == 1
 			? smoothstep(0.10, 0.95, specular_strength) * smoothstep(0.12, 0.95, glossiness)
 			: 0.0;
@@ -393,8 +421,8 @@ void main() {
 		float environment_specular_boost = 1.0;
 		float environment_specular_scale = 0.04;
 		if (render_mode == 2) {
-			environment_specular_boost = mix(1.15, 1.45, clamp(metallic, 0.0, 1.0));
-			environment_specular_scale = mix(0.042, 0.052, clamp(metallic, 0.0, 1.0));
+			environment_specular_boost = mix(1.15, 1.45, clamp(surface_metallic, 0.0, 1.0));
+			environment_specular_scale = mix(0.042, 0.052, clamp(surface_metallic, 0.0, 1.0));
 		} else if (render_mode == 1) {
 			environment_specular_boost = mix(1.12, 1.55,
 				smoothstep(0.05, 0.75, reflective_material));
@@ -407,7 +435,7 @@ void main() {
 		vec3 f0_hue = clamp(f0 / f0_luma, vec3(0.0), vec3(2.0));
 		float specular_tint_strength = 0.18;
 		if (render_mode == 2) {
-			specular_tint_strength = mix(0.35, 0.85, clamp(metallic, 0.0, 1.0));
+			specular_tint_strength = mix(0.35, 0.85, clamp(surface_metallic, 0.0, 1.0));
 		} else if (render_mode == 1) {
 			specular_tint_strength = mix(0.30, 0.82, pbr_metal_proxy);
 		}
@@ -462,6 +490,8 @@ void main() {
 		mapped_color = min(mapped_color, vec3(0.8)) + highlight_over / (vec3(1.0) + highlight_over / 0.2);
 		outColor.rgb = pow(mapped_color, vec3(1.0 / 2.2));
 	}
+	if (use_gltf_material == 1)
+		outColor.rgb *= material_occlusion;
 
 	//outColor = vec4(blinn_phong(ka, kd, ks, p, normalize(vertex_normal_3d), light_d, light_d), 1.0);
 	//outColor = vec4(ShadePBRSpecular(kd, ks, 0.9, normalize(vertex_normal_3d), light_d, light_d) * radiance, 1.0);

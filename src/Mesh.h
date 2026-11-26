@@ -6,6 +6,7 @@
 #include "Face.h"
 // #include "read_off.h"
 #include "ReadObj.h"
+#include "ReadGltf.h"
 
 class Mesh {
 	public:
@@ -33,6 +34,8 @@ class Mesh {
 		Eigen::Vector3f bottom_left;
 		bool has_vt_mapping;
 		bool load_cancelled;
+		GltfMaterialData gltf_material;
+		unsigned int gltf_texture_ids[4] = {0, 0, 0, 0};
 
 		Mesh(std::string filename, float scale, std::atomic<float> *progress = nullptr, std::atomic<bool> *cancel_requested = nullptr, std::atomic<int> *stage = nullptr);
 
@@ -48,4 +51,3 @@ class Mesh {
 
 
 #endif
-

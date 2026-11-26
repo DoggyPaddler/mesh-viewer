@@ -546,6 +546,30 @@ src/Object.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/Object.cpp.s
 .PHONY : src/Object.cpp.s
 
+src/ReadGltf.o: src/ReadGltf.cpp.o
+.PHONY : src/ReadGltf.o
+
+# target to build an object file
+src/ReadGltf.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.o
+.PHONY : src/ReadGltf.cpp.o
+
+src/ReadGltf.i: src/ReadGltf.cpp.i
+.PHONY : src/ReadGltf.i
+
+# target to preprocess a source file
+src/ReadGltf.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.i
+.PHONY : src/ReadGltf.cpp.i
+
+src/ReadGltf.s: src/ReadGltf.cpp.s
+.PHONY : src/ReadGltf.s
+
+# target to generate assembly for a file
+src/ReadGltf.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/mesh-viewer.dir/build.make CMakeFiles/mesh-viewer.dir/src/ReadGltf.cpp.s
+.PHONY : src/ReadGltf.cpp.s
+
 src/ReadObj.o: src/ReadObj.cpp.o
 .PHONY : src/ReadObj.o
 
@@ -670,6 +694,9 @@ help:
 	@echo "... src/Object.o"
 	@echo "... src/Object.i"
 	@echo "... src/Object.s"
+	@echo "... src/ReadGltf.o"
+	@echo "... src/ReadGltf.i"
+	@echo "... src/ReadGltf.s"
 	@echo "... src/ReadObj.o"
 	@echo "... src/ReadObj.i"
 	@echo "... src/ReadObj.s"
